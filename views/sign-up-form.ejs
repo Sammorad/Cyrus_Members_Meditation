@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<form action="/sign-up" method="POST">
+    <h1>Create an account</h1>
+    <h5>Already have an account <a href="/log-in">Log in Here </a></h5>
+  <div>
+      <label for="username">Username</label>
+      <input type="text" placeholder="username" name="username" id="username">
+  </div>
+  <div>
+      <label for="firstname">First Name:</label>
+      <input type="text" placeholder="Frist Name" required name="firstname" id="firstname">
+  </div>
+  <div>
+      <label for="lastname">Last Name</label>
+      <input type="text" name="lastname" id="lastname" required placeholder="Last Name">
+  </div>
+  <div>
+      <label for="password">Password</label>
+      <input type="password" name="password" id="password" required placeholder="Password">
+  </div>
+   <div>
+      <label for="conpassword">Confirm Password</label>
+      <input type="password" name="conpassword" id="conpassword" required placeholder="Confirm Password">
+  </div>
+  <button type="submit">Register</button>
+</form>
+
+</body>
+</html>
