@@ -10,6 +10,33 @@ const routes = require("./routes/router");
 const bcrypt = require("bcryptjs")
 
 const app = express();
+
+// Auto-create tables on startup
+(async () => {
+  try {
+    const SQL = `
+CREATE TABLE IF NOT EXISTS users(
+id INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
+firstname VARCHAR (255),
+lastname VARCHAR (255),
+username VARCHAR (255),
+password VARCHAR (255)
+);
+
+CREATE TABLE IF NOT EXISTS messages (
+id INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
+bibleText VARCHAR (255),
+personalInsight VARCHAR (255),
+date DATE,
+users_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE
+ );
+ `;
+    await pool.query(SQL);
+    console.log("Database tables created/verified ✓");
+  } catch (err) {
+    console.error("Database setup error:", err);
+  }
+})();
 app.set("views", path.join(__dirname, "views"))
 app.set("view engine", "ejs")
 
@@ -74,32 +101,6 @@ app.post("/log-in", passport.authenticate("local", {
     failureRedirect: "/",
     failureMessage: true,
 }))
-
-app.get("/setup-db", async (req, res) => {
-  try {
-    const SQL = `
-CREATE TABLE IF NOT EXISTS users(
-id INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
-firstname VARCHAR (255),
-lastname VARCHAR (255),
-username VARCHAR (255),
-password VARCHAR (255)
-);
-
-CREATE TABLE IF NOT EXISTS messages (
-id INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
-bibleText VARCHAR (255),
-personalInsight VARCHAR (255),
-date DATE,
-users_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE
- );
- `;
-    await pool.query(SQL);
-    res.send("Database tables created successfully!");
-  } catch (err) {
-    res.status(500).send("Error creating tables: " + err.message);
-  }
-});
 
 app.listen(PORT, (error)=>{
     if(error){
