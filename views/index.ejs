@@ -59,7 +59,7 @@
                     <div class="flex flex-wrap justify-center gap-4">
                         <% messages.forEach((message) =>{ %>
                            <div class="rounded-b-xl p-6 shadow-2xl bg-white w-full max-w-md min-w-0">
-                              <div class="flex justify-around">
+                              <div class="flex justify-around align-middle">
                                 <h1 class="m-5">Date: <%= message.date.toLocaleDateString("en-US", {day: "numeric", month:"short", year:"numeric"}) %></h1>
                                 <h1>Bible Passage : <%= message.bibletext %></h1>
                             </div>
