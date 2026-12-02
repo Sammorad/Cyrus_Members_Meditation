@@ -102,6 +102,12 @@ app.post("/log-in", passport.authenticate("local", {
     failureMessage: true,
 }))
 
+// Error handler
+app.use((err, req, res, next) => {
+  console.error("Error:", err);
+  res.status(500).send("Internal Server Error: " + err.message);
+});
+
 app.listen(PORT, (error)=>{
     if(error){
         throw error
