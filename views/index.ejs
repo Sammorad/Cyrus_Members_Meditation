@@ -28,7 +28,11 @@
                     <div class="flex flex-wrap justify-center gap-4">
                         <% messages.forEach((message) =>{ %>
                            <div class="rounded-b-xl p-6 shadow-2xl bg-white w-full max-w-md min-w-0">
-                             <h1 class="m-5">Date: <%= message.date.toLocaleDateString("en-US", {day: "numeric", month:"short", year:"numeric"}) %></h1>
+                            <div class="flex justify-around">
+                                <h1 class="m-5">Date: <%= message.date.toLocaleDateString("en-US", {day: "numeric", month:"short", year:"numeric"}) %></h1>
+                                <h1>Bible Passage : <%= message.bibletext %></h1>
+                            </div>
+                             
                             <p class="m-5 text-wrap"><%= message.personalinsight %></p>
                             <p class="m-5">Author: <%= message.firstname %> <%= message.lastname %></p>
                            </div>
@@ -55,7 +59,10 @@
                     <div class="flex flex-wrap justify-center gap-4">
                         <% messages.forEach((message) =>{ %>
                            <div class="rounded-b-xl p-6 shadow-2xl bg-white w-full max-w-md min-w-0">
-                             <h1 class="m-5">Date: <%= message.date.toLocaleDateString("en-US", {day: "numeric", month:"short", year:"numeric"}) %></h1>
+                              <div class="flex justify-around">
+                                <h1 class="m-5">Date: <%= message.date.toLocaleDateString("en-US", {day: "numeric", month:"short", year:"numeric"}) %></h1>
+                                <h1>Bible Passage : <%= message.bibletext %></h1>
+                            </div>
                             <p class="m-5 text-wrap"><%= message.personalinsight %></p>
                             <p class="m-5">Author: Available to members only</p>
                            </div>
