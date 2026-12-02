@@ -1,4 +1,5 @@
 const express = require("express")
+require("dotenv").config()
 const path = require("node:path")
 const pool = require("./db/pool")
 const session = require ("express-session")
@@ -6,13 +7,15 @@ const passport = require ("passport");
 const LocalStrategy = require("passport-local").Strategy
 const routes = require("./routes/router");
 
+const bcrypt = require("bcryptjs")
+
 const app = express();
 app.set("views", path.join(__dirname, "views"))
 app.set("view engine", "ejs")
 
 app.use(express.static('public'))
 app.use(session({
-    secret: "cats",
+    secret: process.env.SESSION_SECRET,
     resave:false,
     saveUninitialized:false
 }))
@@ -32,7 +35,7 @@ passport.use(
             if (!user){
                 return done (null, false, {message: "Incorrect Username"})
             }
-            if (user.password !== password){
+            if (!(await bcrypt.compare(password, user.password))){
                 return done(null, false, {message: "Incorrect Password"})
 
             }
@@ -72,7 +75,7 @@ app.post("/log-in", passport.authenticate("local", {
     failureMessage: true,
 }))
 
-app.listen(3000, (error)=>{
+app.listen(PORT, (error)=>{
     if(error){
         throw error
     }else{

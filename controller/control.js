@@ -1,6 +1,6 @@
-const { FaPersonWalkingDashedLineArrowRight } = require("react-icons/fa6")
 const pool = require("../db/pool")
 const query = require("../db/queries")
+const bcrypt = require("bcryptjs")
 
 const bibleBooks = [
     // Old Testament
@@ -28,7 +28,8 @@ async function getSignup(req, res) {
 async function postSignup(req, res) {
     try{
         const {firstname, lastname, username, password} = req.body
-        await query.insertUsers(firstname, lastname, username, password)
+        const hashedPassword = await bcrypt.hash(password,12)
+        await query.insertUsers(firstname, lastname, username, hashedPassword)
         res.redirect("/")
         
     }catch(err){
