@@ -6,17 +6,76 @@
     <title><%= title %></title>
     <link rel="stylesheet" href="/css/styles.css">
 </head>
-<body>
+<body class="bg-amber-50">
     <%- include('nav') %>
-    <main>
-        <nav class="m-l">
-            <h3 class="ml-4">Welcome back</h3>
-            <a href="/create-messages">Add Todays Inspiration</a>
-            <a href="/log-out">Log out</a>
-        </nav>
-        <nav>
+    <main class="">
+        
+            <% if(locals.currentUser){%>
+                <div class="flex ">
+                
+                    <div class="bg-white  flex flex-col gap-4 rounded-lg p-6">
+                        <h3 class="text-lg font-semibold">Welcome back <%=currentUser.username  %></h3>
+                    <a href="/create-messages" class="rounded-md bg-amber-700 px-4 py-2 text-center font-medium text-white hover:bg-amber-800">Add Inspiration</a>
+                    <a href="/log-out" class="bg-amber-100 rounded-md px-4 py-2 text-center font-medium hover:bg-amber-200" >Log out</a>
+                    </div>
+                
+                 <nav class="border-2 border-solid flex align-middle flex-col">
+                    <div class="bg-white m-10 shadow-2xs rounded-b-xl">
+                        <h1 class="ml-5 mt-5 font-bold">Home of inspitation </h1>
+                        <p class="ml-5 mb-5 italic">Daily inspiration shared by members </p>
+                    </div>
 
-        </nav>
+                    <div class="flex flex-wrap justify-center gap-4">
+                        <% messages.forEach((message) =>{ %>
+                           <div class="rounded-b-xl p-6 shadow-2xl bg-white w-full max-w-md min-w-0">
+                             <h1 class="m-5">Date: <%= message.date.toLocaleDateString("en-US", {day: "numeric", month:"short", year:"numeric"}) %></h1>
+                            <p class="m-5 text-wrap"><%= message.personalinsight %></p>
+                            <p class="m-5">Author: <%= message.firstname %> <%= message.lastname %></p>
+                           </div>
+                        <%})%>
+                    </div>
+                </nav>
+
+                </div>
+                      <% }else{%>
+                        <div class="flex ">
+                
+                    <div class="bg-white  flex flex-col gap-4 rounded-lg p-6">
+                        <h3 class="text-lg font-bold">Welcome</h3>                      
+                        <a href=></a> <a href="/sign-up" class="rounded-md bg-amber-700 px-4 py-2 text-center font-medium text-white hover:bg-amber-800">Join Us</a>
+                    <a href="/log-in" class="bg-amber-100 rounded-md px-4 py-2 text-center font-medium hover:bg-amber-200" >Login Here</a>
+                    </div>
+                
+                 <nav class="border-2 border-solid flex align-middle flex-col">
+                    <div class="bg-white m-10 shadow-2xs rounded-b-xl">
+                        <h1 class="ml-5 mt-5 font-bold">Home of inspitation </h1>
+                        <p class="ml-5 mb-5 italic">Daily inspiration shared by members </p>
+                    </div>
+
+                    <div class="flex flex-wrap justify-center gap-4">
+                        <% messages.forEach((message) =>{ %>
+                           <div class="rounded-b-xl p-6 shadow-2xl bg-white w-full max-w-md min-w-0">
+                             <h1 class="m-5">Date: <%= message.date.toLocaleDateString("en-US", {day: "numeric", month:"short", year:"numeric"}) %></h1>
+                            <p class="m-5 text-wrap"><%= message.personalinsight %></p>
+                            <p class="m-5">Author: Available to members only</p>
+                           </div>
+                        <%})%>
+                    </div>
+                </nav>
+
+                </div>
+            
+            <div class="flex">
+             
+            
+            </div>
+
+          <% } %> 
+            
+            
+            
+        
+        
     </main>
     
 </body>

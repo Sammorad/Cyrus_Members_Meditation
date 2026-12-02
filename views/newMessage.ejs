@@ -6,36 +6,40 @@
     <title><%= title %> Messages</title>
     <link rel="stylesheet" href="/css/styles.css">
 </head>
-<body>
-    <form action="/create-messages" method="POST">
+<body class="flex m-10 justify-center align-middle bg-amber-50">
+    <form action="/create-messages" method="POST" class="bg-white border-2 border-black flex flex-col align-middle items-center p-7">
         <h1>What Inspired You Today</h1>
         <p>Share your inspiration with us</p>
-        <div class="flex">
-            <div>
-                     <label for="bibleText">Bible Text</label>
+        <div class="flex flex-wrap">
+            <div class="flex">
+                     <label for="bibleText">Bible Text: </label>
             <select name="bibleText" id="bibleText">
-                  <% bibleBooks.foreach((book) => { %>
-                    <option value=<%= book %> ><%= book %</option>
+                  <% bibleBooks.forEach((book) => { %>
+                    <option value="<%= book %>" ><%= book %></option>
 
             <% }) %>
             </select>
             </div>
             <div class="flex">
                 <label for="bibleChapter">Chapter:</label>
-                <input type="number" id="bibleChapter" name="bibleChapter" required placeholder= 0>
+                <input type="number" id="bibleChapter" name="bibleChapter" required placeholder= "0">
             </div>
              <div class="flex">
                 <label for="bibleVerse">Verse:</label>
-                <input type="number" id="bibleVerse" name="bibleVerse" required placeholder= 0>
+                <input type="number" id="bibleVerse" name="bibleVerse" required placeholder= "0">
             </div>
         </div>
 
         <div>
             <label for="inspiration">Todays Inspiration:</label>
-        <textarea name="inspiration" id="Inspiration" placeholder="Input your thought here"></textarea>
+        <textarea name="inspiration" id="inspiration" placeholder="Input your thought here"></textarea>
+        </div>
+        <div>
+            <label for="date">Date:</label>
+            <input type="date" name="date" id="date" required>
         </div>
         <button type="submit">Create</button>
-        <h3>Back to Home Page</h3>
+        <a href="/">Back to Home Page</a>
     </form>
 </body>
 </html>
