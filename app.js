@@ -75,6 +75,32 @@ app.post("/log-in", passport.authenticate("local", {
     failureMessage: true,
 }))
 
+app.get("/setup-db", async (req, res) => {
+  try {
+    const SQL = `
+CREATE TABLE IF NOT EXISTS users(
+id INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
+firstname VARCHAR (255),
+lastname VARCHAR (255),
+username VARCHAR (255),
+password VARCHAR (255)
+);
+
+CREATE TABLE IF NOT EXISTS messages (
+id INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
+bibleText VARCHAR (255),
+personalInsight VARCHAR (255),
+date DATE,
+users_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE
+ );
+ `;
+    await pool.query(SQL);
+    res.send("Database tables created successfully!");
+  } catch (err) {
+    res.status(500).send("Error creating tables: " + err.message);
+  }
+});
+
 app.listen(PORT, (error)=>{
     if(error){
         throw error
