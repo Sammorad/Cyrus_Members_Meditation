@@ -3,22 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/styles.css">
     <title><%= title %></title>
 </head>
-<body>
-    <form action="/log-in" method="POST">
-        <h1>Log In</h1>
-        <p>Dont have an Account <a href="/sign-up">Register Here</a></p>
-        <div>
+<body class="bg-amber-100 flex justify-center items-center min-h-screen">
+    <form action="/log-in" method="POST" class="bg-white p-6 rounded-2xl flex flex-col items-center">
+        <h1 class="mt-5 font-bold font-sans text-5xl">Log In</h1>
+        <p>Don't have an Account? <a href="/sign-up" class="text-amber-500 hover:text-green-400">  Register Here</a></p>
+        <div class="mt-5 flex flex-col w-6/6">
             <label for="username">Username:</label>
-            <input type="text" name="username" id="username" placeholder="Username">
+            <input type="text" name="username" id="username" placeholder="Username" class="border-amber-300 rounded-r-2xl border-2">
         </div>
-        <div>
-            <label for="password">Password</label>
-            <input type="password" name="password" id="password" placeholder="Password Here">
+        <div class="m-5 flex flex-col w-6/6">
+            <label for="password">Password:</label>
+            <input  type="password" name="password" id="password" placeholder="Password Here" class="border-amber-300 rounded-r-2xl border-2">
         </div>
-        <button type="submit">Log In</button>
-        <a href="/">Back to Main Page</a>
+        
+            <button class="bg-amber-600 rounded-2xl w-6/6 m-5 p-2 hover:bg-green-300 " type="submit">Log In</button>
+            <a href="/" class="text-amber-600 hover:text-green-300">Back to Main Page</a>
+        
     </form>
 </body>
 </html>

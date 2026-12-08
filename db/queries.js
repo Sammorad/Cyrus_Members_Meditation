@@ -23,9 +23,16 @@ async function insertInsp(bible, inspiration, date, users_id) {
     
 }
 
+async function delMessage(id) {
+    await pool.query("DELETE FROM messages WHERE $1 = messages.id", [id])
+
+    
+}
+
 module.exports = {
     getUsers,
     insertUsers,
     insertInsp,
-    getMessages
+    getMessages,
+    delMessage
 }

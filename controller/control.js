@@ -77,6 +77,12 @@ async function  postMessage(req, res){
     }
 
 
+async function delMessage(req, res) {
+    const { id } = req.params
+    await query.delMessage(id)
+    res.redirect("/")
+    
+}
 
 module.exports = {
     getSignup,
@@ -85,6 +91,7 @@ module.exports = {
     getCreateMessages,
     login,
     logout,
-    postMessage
+    postMessage,
+    delMessage
     
 }

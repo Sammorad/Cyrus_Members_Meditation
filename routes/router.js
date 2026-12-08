@@ -9,6 +9,7 @@ routes.get("/create-messages", control.getCreateMessages)
 routes.get("/log-in", control.login)
 routes.get("/log-out", control.logout)
 routes.post("/create-messages", control.postMessage)
+routes.get("/delete/:id", control.delMessage)
 
 
 module.exports = routes;

@@ -42,7 +42,7 @@ app.set("view engine", "ejs")
 
 app.use(express.static('public'))
 app.use(session({
-    secret: process.env.SESSION_SECRET,
+    secret: "cats",
     resave:false,
     saveUninitialized:false
 }))
