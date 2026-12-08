@@ -23,7 +23,7 @@ users_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE
  async function main() {
     console.log("seeding .....")
     const client = new Client({
-        connectionString: "postgresql://dejiowoeye:Odunayo$2025@localhost:5432/top_users"
+        connectionString: process.env.DATABASE_URL
     })  
     await client.connect();
     await client.query(SQL);
